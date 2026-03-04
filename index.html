@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>30-Day Vibe Coder Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4ff;
+  --panel:#ffffff;
+  --border:#dde4f5;
+  --green:#0ea86a;
+  --cyan:#0284c7;
+  --orange:#ea580c;
+  --yellow:#d97706;
+  --red:#dc2626;
+  --text:#1e293b;
+  --muted:#64748b;
+  --glow-g:rgba(14,168,106,0.12);
+  --glow-c:rgba(2,132,199,0.12);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% -10%,rgba(2,132,199,0.07),transparent),
+    radial-gradient(ellipse 40% 60% at 90% 50%,rgba(14,168,106,0.05),transparent),
+    radial-gradient(ellipse 60% 40% at -10% 80%,rgba(234,88,12,0.04),transparent);
+  pointer-events:none;z-index:0;
+}
+
+/* GRID BACKGROUND */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(2,132,199,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(2,132,199,0.06) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 1.5rem 6rem}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:5rem 1rem 3rem;
+  animation:fadeDown 0.8s ease both;
+}
+.hero-tag{
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;
+  color:var(--green);
+  border:1px solid var(--green);
+  border-radius:4px;
+  padding:0.3rem 0.8rem;
+  letter-spacing:0.15em;
+  margin-bottom:1.5rem;
+  text-transform:uppercase;
+  background:rgba(14,168,106,0.08);
+}
+.hero h1{
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-0.03em;
+  margin-bottom:1rem;
+  color:var(--text);
+}
+.hero h1 span.g{color:var(--green)}
+.hero h1 span.c{color:var(--cyan)}
+.hero h1{color:var(--text)}
+.hero-sub{
+  font-size:1.05rem;
+  color:var(--muted);
+  max-width:560px;
+  margin:0 auto 2.5rem;
+  line-height:1.6;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;
+  margin-bottom:3rem;
+}
+.stat{text-align:center}
+.stat .num{
+  font-family:'Space Mono',monospace;
+  font-size:2.2rem;
+  font-weight:700;
+  color:var(--cyan);
+  display:block;
+}
+.stat .lbl{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+
+/* PROGRESS BAR */
+.master-progress{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.5rem 2rem;
+  margin-bottom:3rem;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.mp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.mp-header h3{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+.mp-pct{font-family:'Space Mono',monospace;color:var(--green);font-size:0.85rem}
+.track{height:8px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:0.5rem}
+.track-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width 0.8s ease;box-shadow:0 0 12px rgba(0,255,136,0.4)}
+.mp-days{display:flex;gap:3px;margin-top:1rem;flex-wrap:wrap}
+.day-dot{
+  width:22px;height:22px;border-radius:4px;
+  background:var(--border);
+  cursor:pointer;
+  transition:all 0.2s;
+  border:1px solid transparent;
+  font-size:0;
+}
+.day-dot.done{background:var(--green);box-shadow:0 0 6px rgba(0,255,136,0.5)}
+.day-dot.active{background:var(--cyan);border-color:var(--cyan);animation:pulseDot 1.5s ease infinite}
+.day-dot:hover{transform:scale(1.2)}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:0.5}}
+
+/* WEEK SECTIONS */
+.week{margin-bottom:3rem;animation:fadeUp 0.7s ease both}
+.week-header{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.5rem;
+}
+.week-badge{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  padding:0.4rem 0.8rem;
+  border-radius:4px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  font-weight:700;
+}
+.w1 .week-badge{background:rgba(0,212,255,0.15);color:var(--cyan);border:1px solid rgba(0,212,255,0.3)}
+.w2 .week-badge{background:rgba(0,255,136,0.15);color:var(--green);border:1px solid rgba(0,255,136,0.3)}
+.w3 .week-badge{background:rgba(255,107,53,0.15);color:var(--orange);border:1px solid rgba(255,107,53,0.3)}
+.w4 .week-badge{background:rgba(255,215,0,0.15);color:var(--yellow);border:1px solid rgba(255,215,0,0.3)}
+.w5 .week-badge{background:rgba(255,51,102,0.15);color:var(--red);border:1px solid rgba(255,51,102,0.3)}
+.week-title{font-size:1.4rem;font-weight:700}
+.week-course{
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;
+  color:var(--muted);
+  margin-left:auto;
+}
+
+/* DAY CARDS */
+.days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+
+.day-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.2rem;
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.day-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent-clr,var(--cyan)),transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.day-card:hover{
+  border-color:var(--accent-clr,var(--cyan));
+  transform:translateY(-3px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.4),0 0 20px var(--glow-c);
+}
+.day-card:hover::before{opacity:1}
+.day-card.completed{border-color:rgba(0,255,136,0.3)}
+.day-card.completed::after{
+  content:'✓';
+  position:absolute;top:0.8rem;right:0.8rem;
+  width:20px;height:20px;
+  background:var(--green);
+  color:#000;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:700;
+  display:grid;place-items:center;
+}
+
+.dc-top{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.8rem}
+.dc-num{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  color:var(--muted);
+  background:var(--border);
+  border-radius:6px;
+  padding:0.3rem 0.5rem;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.dc-title{font-size:0.95rem;font-weight:700;line-height:1.3}
+.dc-focus{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  color:var(--accent-clr,var(--cyan));
+  margin-bottom:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.dc-tasks{list-style:none;display:flex;flex-direction:column;gap:0.3rem}
+.dc-tasks li{
+  font-size:0.78rem;
+  color:var(--muted);
+  display:flex;align-items:flex-start;gap:0.4rem;
+  line-height:1.4;
+}
+.dc-tasks li::before{content:'→';color:var(--accent-clr,var(--cyan));flex-shrink:0;font-size:0.7rem;margin-top:0.1rem}
+.dc-hours{
+  display:flex;align-items:center;gap:0.4rem;
+  margin-top:0.8rem;
+  padding-top:0.8rem;
+  border-top:1px solid var(--border);
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem;
+  color:var(--muted);
+}
+.dc-hours span{color:var(--text)}
+.complete-btn{
+  margin-top:0.6rem;
+  width:100%;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--muted);
+  font-family:'Syne',sans-serif;
+  font-size:0.72rem;
+  padding:0.4rem;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.complete-btn:hover{border-color:var(--green);color:var(--green)}
+.day-card.completed .complete-btn{
+  border-color:rgba(0,255,136,0.4);
+  color:var(--green);
+}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;inset:0;
+  background:rgba(30,41,59,0.6);
+  z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s;
+  backdrop-filter:blur(8px);
+}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  width:100%;
+  max-width:620px;
+  max-height:85vh;
+  overflow-y:auto;
+  padding:2rem;
+  position:relative;
+  animation:scaleIn 0.3s ease;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--border);border:none;
+  color:var(--muted);font-size:1rem;
+  width:28px;height:28px;border-radius:6px;
+  cursor:pointer;display:grid;place-items:center;
+  transition:all 0.2s;
+}
+.modal-close:hover{color:var(--red);background:rgba(255,51,102,0.1)}
+.modal h2{font-size:1.4rem;font-weight:800;margin-bottom:0.3rem}
+.modal-meta{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem;
+  color:var(--muted);
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.modal-meta span{color:var(--cyan)}
+.m-section{margin-bottom:1.5rem}
+.m-section h3{
+  font-family:'Space Mono',monospace;
+  font-size:0.65rem;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--muted);
+  margin-bottom:0.75rem;
+}
+.m-block{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1rem;
+  margin-bottom:0.5rem;
+}
+.m-block .time{
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem;
+  color:var(--cyan);
+  margin-bottom:0.4rem;
+}
+.m-block .task{font-size:0.88rem;font-weight:600;margin-bottom:0.3rem}
+.m-block .desc{font-size:0.8rem;color:var(--muted);line-height:1.5}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+.checklist li{
+  display:flex;align-items:flex-start;gap:0.5rem;
+  font-size:0.82rem;color:var(--text);
+}
+.checklist li::before{
+  content:'☐';
+  font-size:0.9rem;
+  flex-shrink:0;
+  margin-top:0.05rem;
+}
+.post-box{
+  background:rgba(2,132,199,0.05);
+  border:1px solid rgba(2,132,199,0.2);
+  border-radius:10px;
+  padding:1rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.75rem;
+  color:var(--text);
+  line-height:1.6;
+  position:relative;
+}
+.copy-btn{
+  position:absolute;top:0.5rem;right:0.5rem;
+  background:var(--border);border:none;
+  color:var(--muted);font-family:'Syne',sans-serif;
+  font-size:0.68rem;padding:0.3rem 0.6rem;
+  border-radius:6px;cursor:pointer;transition:all 0.2s;
+}
+.copy-btn:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* PLATFORMS */
+.platforms{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1rem;margin-bottom:3rem;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.platform-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.5rem;
+}
+.plat-icon{font-size:2rem;margin-bottom:0.75rem}
+.plat-name{font-size:1rem;font-weight:700;margin-bottom:0.4rem}
+.plat-desc{font-size:0.8rem;color:var(--muted);line-height:1.5;margin-bottom:1rem}
+.plat-steps{list-style:none;display:flex;flex-direction:column;gap:0.35rem}
+.plat-steps li{font-size:0.78rem;display:flex;gap:0.5rem}
+.plat-steps li::before{content:'▸';color:var(--green);flex-shrink:0}
+
+/* SECTION TITLES */
+.section-title{
+  font-size:0.72rem;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:var(--muted);
+  font-family:'Space Mono',monospace;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-title::after{
+  content:'';flex:1;
+  height:1px;background:var(--border);
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">// 30-Day Challenge Active</div>
+    <h1><span class="g">Vibe</span><br/><span class="c">Coder</span></h1>
+    <p class="hero-sub">From zero to remote AI job in 30 days. Anthropic · Google AI · MIT · Amazon AWS. Build in public. Ship daily.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">30</span><span class="lbl">Days</span></div>
+      <div class="stat"><span class="num">4</span><span class="lbl">Courses</span></div>
+      <div class="stat"><span class="num">30+</span><span class="lbl">Projects</span></div>
+      <div class="stat"><span class="num">1</span><span class="lbl">Remote Job</span></div>
+    </div>
+  </div>
+
+  <!-- MASTER PROGRESS -->
+  <div class="master-progress">
+    <div class="mp-header">
+      <h3>Overall Progress</h3>
+      <span class="mp-pct" id="pctLabel">0 / 30 days complete</span>
+    </div>
+    <div class="track"><div class="track-fill" id="masterBar" style="width:0%"></div></div>
+    <div class="mp-days" id="dayDots"></div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="section-title">Weekly Breakdown</div>
+
+  <div class="week w1">
+    <div class="week-header">
+      <div class="week-badge">Week 1</div>
+      <div class="week-title">AI Foundations + Prompting</div>
+      <div class="week-course">Anthropic Course</div>
+    </div>
+    <div class="days-grid" id="week1"></div>
+  </div>
+
+  <div class="week w2">
+    <div class="week-header">
+      <div class="week-badge">Week 2</div>
+      <div class="week-title">Google AI + Build Tools</div>
+      <div class="week-course">Google AI Essentials</div>
+    </div>
+    <div class="days-grid" id="week2"></div>
+  </div>
+
+  <div class="week w3">
+    <div class="week-header">
+      <div class="week-badge">Week 3</div>
+      <div class="week-title">MIT Deep Dive + APIs</div>
+      <div class="week-course">MIT OpenCourseWare</div>
+    </div>
+    <div class="days-grid" id="week3"></div>
+  </div>
+
+  <div class="week w4">
+    <div class="week-header">
+      <div class="week-badge">Week 4</div>
+      <div class="week-title">Amazon AWS AI + Deploy</div>
+      <div class="week-course">AWS AI/ML Courses</div>
+    </div>
+    <div class="days-grid" id="week4"></div>
+  </div>
+
+  <div class="week w5">
+    <div class="week-header">
+      <div class="week-badge">Final Days</div>
+      <div class="week-title">Launch, Jobs & Go Live</div>
+      <div class="week-course">All Platforms</div>
+    </div>
+    <div class="days-grid" id="week5"></div>
+  </div>
+
+  <!-- PLATFORM STRATEGY -->
+  <div class="section-title">Platform Strategy</div>
+  <div class="platforms">
+    <div class="platform-card">
+      <div class="plat-icon">⚡</div>
+      <div class="plat-name">GitHub Profile</div>
+      <div class="plat-desc">Your code portfolio. Every project gets a repo. Pin your best 6. README tells your story.</div>
+      <ul class="plat-steps">
+        <li>Create profile README (special repo)</li>
+        <li>Pin 6 best project repos</li>
+        <li>Add each day's project as a repo</li>
+        <li>Host this dashboard on GitHub Pages</li>
+        <li>Green contribution graph every day</li>
+      </ul>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">💼</div>
+      <div class="plat-name">LinkedIn</div>
+      <div class="plat-desc">Post every single day. Document your journey publicly. Recruiters watch builders.</div>
+      <ul class="plat-steps">
+        <li>Post daily with #vibecoding #AI</li>
+        <li>Share screenshots of what you built</li>
+        <li>Tag Anthropic, Google, AWS</li>
+        <li>Connect with 5 AI devs daily</li>
+        <li>Week 4: update headline + about</li>
+      </ul>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">🤖</div>
+      <div class="plat-name">Reddit</div>
+      <div class="plat-desc">Share your work in the right subreddits. Build credibility. Get feedback. Get hired.</div>
+      <ul class="plat-steps">
+        <li>r/learnprogramming — weekly updates</li>
+        <li>r/artificial — share AI projects</li>
+        <li>r/webdev — show your websites</li>
+        <li>r/freelance — document your journey</li>
+        <li>r/remotework — job hunting posts</li>
+      </ul>
+    </div>
+    <div class="platform-card">
+      <div class="plat-icon">💰</div>
+      <div class="plat-name">Upwork / Freelance</div>
+      <div class="plat-desc">Set up Week 1. Start applying Week 3. Your 30 daily projects are your proposals.</div>
+      <ul class="plat-steps">
+        <li>Day 1: Create account</li>
+        <li>Day 7: Add first project</li>
+        <li>Day 14: Complete profile 100%</li>
+        <li>Day 20: Send first 5 proposals</li>
+        <li>Day 30: First job applied</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const DAYS = [
+  // WEEK 1 — Anthropic
+  {day:1,title:"Delegation & Claude Mastery",focus:"Claude + Prompting",hours:10,week:1,
+   color:"var(--cyan)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Anthropic AI Fluency Course",desc:"anthropic.com/learn → complete all lessons. Take handwritten notes. Test every concept live on Claude."},
+     {time:"10:00 AM–1:00 PM",task:"4 Claude Exercises",desc:"Build BrewMind coffee shop page · Ask Claude to explain APIs · Iterate the design · Plan a water tracker app"},
+     {time:"2:00–5:00 PM",task:"Prompt Engineering Guide",desc:"docs.anthropic.com — learn 5 techniques: Role · Clarity · Examples · Step-by-step · Format"},
+     {time:"5:00–6:00 PM",task:"Create Upwork Account",desc:"Sign up as freelancer. Just create account today — don't fill profile yet."},
+     {time:"6:00–7:00 PM",task:"Post Day 1 on LinkedIn + X",desc:"\"Day 1 of 30. Learning AI vibe coding. Goal: remote job. Documenting daily. 🚀 #vibecoding\""}
+   ],
+   checklist:["Anthropic AI Fluency started","Prompt Engineering Guide read","BrewMind webpage built","APIs explained by Claude","Webpage iterated","App plan generated","5 prompt techniques practised","Upwork account created","LinkedIn + X post live"],
+   post:"Day 1 of 30 🚀\n\nStarted my 30-day AI vibe coding challenge.\nToday: Claude, prompting, built my first AI-generated webpage.\n\nGoal: remote AI job in 30 days.\nDocumenting everything publicly.\n\nLet's go. 💻\n#vibecoding #AIlearning #remotework #Day1of30"
+  },
+  {day:2,title:"Google Antigravity + First Deploy",focus:"Build + Deploy",hours:10,week:1,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Google AI Essentials — Module 1",desc:"Start Google AI Essentials certificate course. Focus on AI fundamentals and use cases."},
+     {time:"10:00 AM–1:00 PM",task:"Build & Deploy App on Vercel",desc:"Take Day 1's water tracker plan → build it with Claude → deploy live on vercel.com. Free in 5 minutes."},
+     {time:"2:00–5:00 PM",task:"Learn n8n Automation Basics",desc:"n8n.io — set up free account. Build your first automation: when X happens, do Y. No code needed."},
+     {time:"5:00–6:00 PM",task:"GitHub Setup",desc:"Create GitHub account + your first repo. Upload Day 1 + Day 2 projects. Add README files."},
+     {time:"6:00–7:00 PM",task:"Day 2 Post + Engage",desc:"Post your live app link. Respond to any Day 1 comments. Tag someone who inspired you."}
+   ],
+   checklist:["Google AI Module 1 done","App built with Claude","App deployed live on Vercel","n8n account created","First automation built","GitHub repo created","Projects uploaded","Day 2 post with live link"],
+   post:"Day 2 of 30 ✅\n\nBuilt AND deployed my first AI-assisted app today.\nLive link: [your-app.vercel.app]\n\nAlso started Google AI Essentials course.\nGreen contribution dot on GitHub. 🟢\n\n#vibecoding #buildinpublic #Day2of30"
+  },
+  {day:3,title:"Advanced Prompting + Claude API",focus:"API + Prompting",hours:9,week:1,
+   color:"var(--cyan)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Anthropic Prompt Engineering — Advanced",desc:"Read: chain of thought, system prompts, multi-turn conversations. Practice each technique."},
+     {time:"10:00 AM–1:00 PM",task:"Call the Claude API for first time",desc:"Get API key from console.anthropic.com → write a simple fetch() call in Claude → see raw JSON response."},
+     {time:"2:00–4:00 PM",task:"Google AI Essentials — Module 2",desc:"Continue certificate course. Focus on responsible AI and AI in the workplace."},
+     {time:"4:00–6:00 PM",task:"Build AI Text Summariser",desc:"Build a webpage that takes any text → sends to Claude API → shows a summary. Your first real AI app."},
+     {time:"6:00–7:00 PM",task:"Day 3 Post",desc:"Show your API call working. Even just a screenshot of JSON in the browser console counts."}
+   ],
+   checklist:["Advanced prompting techniques learned","Claude API key obtained","First API call made","JSON response understood","AI summariser built","Google Module 2 done","Day 3 post live"],
+   post:"Day 3 of 30 🔥\n\nMade my first ever API call today.\nRaw JSON from Claude in my browser console.\n\nAlso built an AI text summariser from scratch.\nThis is what vibe coding feels like. 🤯\n\n#claudeAPI #vibecoding #Day3of30"
+  },
+  {day:4,title:"n8n Automation Deep Dive",focus:"No-Code Automation",hours:9,week:1,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"n8n Crash Course",desc:"Watch n8n YouTube tutorials. Understand: triggers, nodes, workflows, webhooks."},
+     {time:"10:00 AM–1:00 PM",task:"Build 3 Real Automations",desc:"1) Email summariser → 2) Daily news digest → 3) Auto-post scheduler. All using n8n + Claude."},
+     {time:"2:00–4:00 PM",task:"Google AI Essentials — Module 3",desc:"Boost productivity with AI. Learn how to use AI tools in real workflows."},
+     {time:"4:00–6:00 PM",task:"Document Automations on GitHub",desc:"Screenshot every workflow. Write a README explaining what each automation does. Add to GitHub."},
+     {time:"6:00–7:00 PM",task:"Day 4 Post",desc:"Show one automation running live. People LOVE seeing automations work."}
+   ],
+   checklist:["n8n fundamentals learned","3 automations built","Google Module 3 complete","Workflows documented on GitHub","Screenshots captured","Day 4 post live"],
+   post:"Day 4 of 30 ⚙️\n\nBuilt 3 automations today with n8n + Claude:\n→ Email summariser\n→ Daily news digest  \n→ Auto-post scheduler\n\nNo code. Just logic and AI.\nThis is the future of work.\n\n#n8n #automation #vibecoding #Day4of30"
+  },
+  {day:5,title:"Build a Full AI SaaS Page",focus:"Frontend + AI",hours:10,week:1,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Study Great SaaS Landing Pages",desc:"Analyse Vercel, Linear, Notion, Superhuman. What makes them stunning? Take notes on: hero, CTA, social proof."},
+     {time:"10:00 AM–1:00 PM",task:"Build Your Own AI Tool Landing Page",desc:"Use Claude to build a full landing page for a fictional AI tool. Dark theme, animations, pricing table."},
+     {time:"2:00–4:00 PM",task:"Google AI Essentials — Module 4",desc:"Use AI to work smarter. Build AI literacy skills for the workplace."},
+     {time:"4:00–6:00 PM",task:"Deploy + Add to Portfolio",desc:"Deploy on GitHub Pages. Add to your GitHub pinned repos. Write case study in README."},
+     {time:"6:00–7:00 PM",task:"Day 5 Post",desc:"Share the live link. Ask: 'Which section do you like most?' Engagement = reach."}
+   ],
+   checklist:["SaaS pages analysed","Full landing page built","Animations working","GitHub Pages deployed","Case study README written","Google Module 4 done","Day 5 post with live link"],
+   post:"Day 5 of 30 🎨\n\nBuilt a full SaaS landing page today.\nDark theme · Animations · Pricing table · CTA\n\nAll built with Claude in under 4 hours.\nLive: [your-link.github.io]\n\nDay 5 of 30. Not stopping. 💪\n#vibecoding #webdesign #Day5of30"
+  },
+  {day:6,title:"LinkedIn Profile Overhaul",focus:"Personal Brand",hours:8,week:1,
+   color:"var(--cyan)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Google AI Essentials — Final Module + Exam",desc:"Complete the course. Download your Google AI Essentials certificate. HUGE milestone. Post it immediately."},
+     {time:"10:00 AM–12:00 PM",task:"Rewrite LinkedIn Profile with Claude",desc:"Ask Claude: 'Write me a LinkedIn headline and about section for an AI vibe coder seeking remote work.'"},
+     {time:"12:00–2:00 PM",task:"LinkedIn Profile Assets",desc:"Add banner image, profile photo, featured section with your 3 best projects from this week."},
+     {time:"2:00–5:00 PM",task:"Build Week 1 Recap Project",desc:"Build a mini-portfolio webpage showing all 5 projects from this week. Link to each live demo."},
+     {time:"5:00–7:00 PM",task:"Post Certificate + Week Recap",desc:"Post your Google AI certificate. Then post a thread: '5 things I built this week using AI.'"}
+   ],
+   checklist:["Google AI Certificate earned","LinkedIn headline rewritten","About section updated","Featured projects added","Week recap portfolio built","Certificate posted","Week recap thread posted"],
+   post:"🏅 Just earned my Google AI Essentials Certificate!\n\nWeek 1 of 30 done.\nThis week I built:\n✅ AI-assisted webpage\n✅ Deployed app on Vercel\n✅ Called the Claude API\n✅ 3 n8n automations\n✅ Full SaaS landing page\n\n24 days left. Momentum is everything.\n#GoogleAI #vibecoding #Week1done"
+  },
+  {day:7,title:"Rest, Review & Plan Week 2",focus:"Consolidate",hours:5,week:1,
+   color:"var(--muted)",
+   schedule:[
+     {time:"9:00–11:00 AM",task:"Review Everything from Week 1",desc:"Open all 5 projects. What needs improvement? Fix the top 3 issues across all projects."},
+     {time:"11:00 AM–1:00 PM",task:"Update All GitHub READMEs",desc:"Every repo should have: what it is, how to use it, what you learned. Add screenshots."},
+     {time:"2:00–4:00 PM",task:"Plan Week 2 in Detail",desc:"Review your Day 1 plan. Map out exactly what you'll build each day next week. Be specific."},
+     {time:"4:00–5:00 PM",task:"Engage on LinkedIn",desc:"Comment on 10 AI-related posts. Connect with 10 developers. Don't just like — add value."}
+   ],
+   checklist:["Week 1 projects reviewed","3 improvements made","All READMEs updated","Week 2 plan written","10 LinkedIn connections made","10 meaningful comments left"],
+   post:"Day 7 of 30 — Rest Day ✨\n\nUsed today to review, improve, and plan.\n\nWeek 1 stats:\n→ 5 projects shipped\n→ 1 certificate earned\n→ 7 daily posts\n→ GitHub: 7 green squares\n\nWeek 2 starts tomorrow. Even bigger.\n#vibecoding #buildinpublic #Day7of30"
+  },
+
+  // WEEK 2 — Google AI / Build
+  {day:8,title:"Google Gemini API Mastery",focus:"Gemini API",hours:10,week:2,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Google AI Studio Intro",desc:"aistudio.google.com — get Gemini API key. Read docs. Understand models: Flash vs Pro vs Ultra."},
+     {time:"10:00 AM–1:00 PM",task:"Build Gemini Chatbot",desc:"Build a chat interface using Gemini API. Real-time responses, message history, clean UI."},
+     {time:"2:00–5:00 PM",task:"MIT OpenCourseWare — AI Intro",desc:"ocw.mit.edu — 6.034 Artificial Intelligence. Watch Lecture 1 & 2. Take notes on search algorithms."},
+     {time:"5:00–6:00 PM",task:"Compare Claude vs Gemini",desc:"Run the same 10 prompts on both. Document differences. Post your findings — this gets HUGE engagement."},
+     {time:"6:00–7:00 PM",task:"Day 8 Post",desc:"Share your Claude vs Gemini comparison. Tag both companies. Ask your audience which they prefer."}
+   ],
+   checklist:["Gemini API key obtained","Gemini chatbot built","MIT Lecture 1+2 watched","Claude vs Gemini comparison done","Comparison published on GitHub","Day 8 post live"],
+   post:"Day 8 of 30 🤖\n\nBuilt a Gemini chatbot today AND compared Claude vs Gemini.\n\nKey finding: Both are incredible. Different strengths.\nClaude: nuance & writing\nGemini: speed & multimodal\n\nFull comparison on GitHub: [link]\n\n#Gemini #Claude #AIcomparison #Day8of30"
+  },
+  {day:9,title:"Build AI Image Analyser",focus:"Multimodal AI",hours:10,week:2,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"MIT AI — Lecture 3 & 4",desc:"Search algorithms: DFS, BFS, A*. Understanding how AI makes decisions. These concepts power everything."},
+     {time:"10:00 AM–1:00 PM",task:"Build Image Analysis App",desc:"Build app that lets user upload image → sends to Claude Vision API → returns detailed description + analysis."},
+     {time:"2:00–4:00 PM",task:"Add Download Feature",desc:"Users can download the analysis as a PDF. Use jsPDF library. This is a real freelance deliverable."},
+     {time:"4:00–6:00 PM",task:"Deploy + Write Case Study",desc:"Deploy on Vercel. Write detailed README: what it does, how it works, tech stack, challenges faced."},
+     {time:"6:00–7:00 PM",task:"Day 9 Post",desc:"Demo the image analyser live. Use a funny image to get engagement."}
+   ],
+   checklist:["MIT Lectures 3+4 done","Image analyser built","PDF download feature added","Deployed on Vercel","Case study README written","Day 9 demo post live"],
+   post:"Day 9 of 30 👁️\n\nBuilt an AI image analyser today.\nUpload any photo → Claude describes + analyses it.\nExport as PDF. All in the browser.\n\nLive demo: [link]\nCode: [github link]\n\nThis took 3 hours. AI is insane.\n#claudeAPI #vibecoding #Day9of30"
+  },
+  {day:10,title:"10-Day Milestone + Reddit Launch",focus:"Community",hours:9,week:2,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Build Day 10 Milestone Page",desc:"Create a stunning webpage showing all 9 projects so far. Grid layout, live links, technologies used."},
+     {time:"10:00 AM–12:00 PM",task:"Reddit Strategy Launch",desc:"Post milestone to r/learnprogramming, r/artificial, r/webdev. Tailored post for each community."},
+     {time:"12:00–2:00 PM",task:"MIT AI — Lectures 5 & 6",desc:"Constraint satisfaction, game trees, minimax. These are the foundations of decision-making AI."},
+     {time:"2:00–5:00 PM",task:"Build Mini AI Game",desc:"Build a simple AI tic-tac-toe or quiz game using what you learned from MIT lectures."},
+     {time:"5:00–7:00 PM",task:"Respond to All Comments",desc:"Reply to every Reddit and LinkedIn comment from the milestone post. Relationships = opportunities."}
+   ],
+   checklist:["10-day milestone page built","Posted to 3 subreddits","MIT Lectures 5+6 done","AI game built","All comments replied to","Reddit accounts established"],
+   post:"🎯 Day 10 of 30 — Milestone Update\n\nHalf of the first half done.\n10 days in. Here's what I've shipped:\n\n01 — AI webpage builder\n02 — Deployed water tracker\n03 — Claude API summariser\n04 — 3 n8n automations\n05 — SaaS landing page\n06 — Google AI certified ✅\n07 — Portfolio page\n08 — Gemini chatbot\n09 — Image analyser\n10 — This milestone post\n\nPortfolio: [github link]\n\n#vibecoding #Day10of30 #buildinpublic"
+  },
+  {day:11,title:"Voice AI App",focus:"Speech + AI",hours:10,week:2,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Web Speech API Tutorial",desc:"Learn browser's built-in speech recognition. No external API needed. Works in Chrome."},
+     {time:"10:00 AM–1:00 PM",task:"Build Voice-to-Claude App",desc:"Speak into microphone → speech-to-text → send to Claude → read response aloud using speech synthesis."},
+     {time:"2:00–4:00 PM",task:"MIT AI — Lectures 7 & 8",desc:"Machine learning intro, neural networks overview. These are the engines behind every AI tool."},
+     {time:"4:00–6:00 PM",task:"Add Voice Personas",desc:"Add 3 different Claude 'personalities' user can switch between: Teacher, Coach, Friend."},
+     {time:"6:00–7:00 PM",task:"Day 11 Post",desc:"Record a screen video of you using voice to talk to Claude. This will be your most viewed post."}
+   ],
+   checklist:["Web Speech API learned","Voice input working","Claude response read aloud","3 personas added","Video demo recorded","Day 11 video post live"],
+   post:"Day 11 of 30 🎤\n\nBuilt a voice-controlled AI assistant today.\nSpeak → AI responds → reads it back to you.\n100% in the browser. No backend.\n\n[Video demo]\n\nMIT lectures + building = unstoppable combo.\n#voiceAI #vibecoding #Day11of30"
+  },
+  {day:12,title:"AI Resume Builder",focus:"Practical AI Tool",hours:10,week:2,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Study Resume Best Practices",desc:"Ask Claude to explain what makes a great 2025 tech resume. ATS optimization, keywords, formatting."},
+     {time:"10:00 AM–1:00 PM",task:"Build AI Resume Generator",desc:"User fills form (skills, experience, goals) → Claude generates tailored resume content → displays formatted."},
+     {time:"2:00–4:00 PM",task:"Add PDF Export",desc:"Users can download their generated resume as a formatted PDF. This is a real product people will pay for."},
+     {time:"4:00–5:00 PM",task:"MIT AI — Lecture 9",desc:"Learning from data. Supervised vs unsupervised. Real-world applications."},
+     {time:"5:00–7:00 PM",task:"Post + Share for Feedback",desc:"Share your resume builder. Ask people to try it and give feedback. Testimonials = credibility."}
+   ],
+   checklist:["Resume best practices researched","Resume generator built","PDF export working","MIT Lecture 9 done","App deployed","User testing feedback collected","Day 12 post live"],
+   post:"Day 12 of 30 📄\n\nBuilt an AI resume builder today.\nFill in your skills → AI writes your resume → download as PDF.\n\nTried it myself. The result was better than my current resume. 😅\n\nFree to use: [link]\n\n#AItools #resumebuilder #vibecoding #Day12of30"
+  },
+  {day:13,title:"n8n + Claude Workflow Automation",focus:"Advanced Automation",hours:10,week:2,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Advanced n8n Patterns",desc:"HTTP nodes, error handling, conditional logic, sub-workflows. These are the patterns clients pay for."},
+     {time:"10:00 AM–1:00 PM",task:"Build Client Onboarding Automation",desc:"New client fills form → n8n triggers → Claude writes welcome email → sends automatically. Real business value."},
+     {time:"2:00–4:00 PM",task:"Build Content Calendar Automation",desc:"n8n fetches trending topics → Claude writes 7 social posts → saves to Google Sheets automatically."},
+     {time:"4:00–6:00 PM",task:"Document as Freelance Service",desc:"Write a service description for Upwork: 'I will build custom n8n automations for your business.'"},
+     {time:"6:00–7:00 PM",task:"Day 13 Post",desc:"Show the content calendar automation in action. Businesses LOVE this kind of content."}
+   ],
+   checklist:["Advanced n8n patterns learned","Client onboarding automation built","Content calendar automation built","Upwork service description written","Automations on GitHub","Day 13 post live"],
+   post:"Day 13 of 30 🔄\n\nBuilt 2 business automations today:\n→ Auto client onboarding emails\n→ AI content calendar generator\n\nBoth use n8n + Claude.\nBoth are things businesses pay hundreds for.\n\nI'm writing the Upwork proposal tomorrow.\n#n8n #automation #vibecoding #Day13of30"
+  },
+  {day:14,title:"Week 2 Wrap + Upwork Profile",focus:"Job Setup",hours:8,week:2,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Complete Upwork Profile",desc:"Add: professional title, about section (Claude can help write it), hourly rate, skills, portfolio items."},
+     {time:"10:00 AM–12:00 PM",task:"Add Week 1+2 Projects to Upwork",desc:"Upload screenshots, live links, descriptions for your best 5 projects."},
+     {time:"12:00–2:00 PM",task:"Write First Upwork Proposal Template",desc:"Ask Claude: 'Write me a proposal template for AI automation projects on Upwork.'"},
+     {time:"2:00–5:00 PM",task:"Build Week 2 Recap Dashboard",desc:"Update your portfolio page with all new projects. It should look like a real professional portfolio now."},
+     {time:"5:00–7:00 PM",task:"Two Week Milestone Post",desc:"Post your biggest milestone update. Show the portfolio. Show the Upwork profile. Show the certificates."}
+   ],
+   checklist:["Upwork profile 100% complete","5 projects on Upwork","Proposal template written","Portfolio updated","Certificate added to LinkedIn","2-week milestone post live"],
+   post:"🚀 2 Weeks Down. 2 To Go.\n\nDay 14 of 30 milestone:\n✅ Google AI Certified\n✅ 14 projects shipped\n✅ Upwork profile live\n✅ 14 LinkedIn posts\n✅ MIT AI course: 50% done\n\nPortfolio: [link]\nUpwork: [link]\n\nHiring? DM me. 👋\n#vibecoding #opentowork #Day14of30"
+  },
+
+  // WEEK 3 — MIT
+  {day:15,title:"MIT Machine Learning Deep Dive",focus:"ML Concepts",hours:10,week:3,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"MIT 6.034 — Lectures 10-12",desc:"Neural networks, backpropagation, deep learning foundations. Don't just watch — pause and diagram everything."},
+     {time:"10:00 AM–1:00 PM",task:"Build ML Explainer Tool",desc:"Build a webpage that explains ML concepts visually. Animated diagrams of neural networks using Claude + CSS."},
+     {time:"2:00–4:00 PM",task:"AWS AI — Start Machine Learning Foundations",desc:"aws.amazon.com/training — Machine Learning Foundations course. Free. Start Module 1."},
+     {time:"4:00–6:00 PM",task:"Write ML Concepts Article",desc:"Write a LinkedIn article: '5 ML concepts every vibe coder needs to understand.' Use Claude to help."},
+     {time:"6:00–7:00 PM",task:"Day 15 Post",desc:"Publish the article. Halfway through the 30 days — make this post count."}
+   ],
+   checklist:["MIT Lectures 10-12 done","ML explainer tool built","AWS ML Module 1 started","LinkedIn article written + published","Day 15 milestone post live"],
+   post:"Day 15 of 30 — HALFWAY 🎯\n\nToday I studied MIT Machine Learning.\nBrains → Math → Code → Products.\n\nWrited an article: '5 ML concepts every vibe coder needs'\n[article link]\n\n15 days left. The portfolio is getting real.\n#MIT #MachineLearning #vibecoding #Day15of30"
+  },
+  {day:16,title:"Build AI Flashcard Study App",focus:"Education AI",hours:10,week:3,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"AWS ML — Modules 2 & 3",desc:"Data preparation, model training basics. Understand the ML pipeline end to end."},
+     {time:"10:00 AM–1:00 PM",task:"Build AI Flashcard Generator",desc:"User pastes any text → Claude generates Q&A flashcards → flip animation → track score. Real educational tool."},
+     {time:"2:00–4:00 PM",task:"MIT Lectures 13 & 14",desc:"Natural language processing fundamentals. How AI understands text — the engine behind Claude."},
+     {time:"4:00–6:00 PM",task:"Add Spaced Repetition",desc:"Smart algorithm shows harder cards more often. This is how Anki works. Build it with Claude."},
+     {time:"6:00–7:00 PM",task:"Day 16 Post",desc:"Demo the flashcard app. Offer it free to students. Tag education communities."}
+   ],
+   checklist:["AWS ML Modules 2+3 done","Flashcard generator built","Flip animations working","Spaced repetition added","MIT Lectures 13+14 done","App deployed + shared"],
+   post:"Day 16 of 30 📚\n\nBuilt an AI flashcard generator today.\nPaste any text → AI creates study cards → flip to reveal → track your score.\n\nFree for students: [link]\n\nAlso deep dived into how AI actually understands language. Mind = blown.\n#education #AI #vibecoding #Day16of30"
+  },
+  {day:17,title:"AI Business Idea Generator",focus:"Entrepreneurship AI",hours:9,week:3,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"MIT Lectures 15 & 16",desc:"Vision, robotics, the future of AI. Big picture thinking after 2 weeks of deep technical work."},
+     {time:"10:00 AM–1:00 PM",task:"Build Business Idea Generator",desc:"User enters their skills + interests → Claude generates 10 business ideas with revenue models, target markets, first steps."},
+     {time:"2:00–4:00 PM",task:"AWS — SageMaker Canvas Intro",desc:"AWS AI no-code ML tool. Build a simple prediction model without writing any ML code."},
+     {time:"4:00–6:00 PM",task:"Market Test Your App",desc:"Share in r/Entrepreneur, r/startups, r/sidehustle. Track which subreddit gets most upvotes — that's market validation."},
+     {time:"6:00–7:00 PM",task:"Day 17 Post",desc:"Share 3 of the business ideas Claude generated for your own profile. Get people to share theirs."}
+   ],
+   checklist:["MIT Lectures 15+16 done","Business idea generator built","AWS SageMaker Canvas tried","Posted to 3 subreddits","Engagement tracked","Day 17 post live"],
+   post:"Day 17 of 30 💡\n\nAsked my AI app to generate business ideas for me.\nHere are 3 it suggested:\n\n1. AI automation agency for local businesses\n2. Custom chatbot builder for restaurants  \n3. AI content service for real estate agents\n\nTry it yourself: [link]\n\n#startups #AIbusiness #vibecoding #Day17of30"
+  },
+  {day:18,title:"Full Stack AI Dashboard",focus:"Full Stack",hours:10,week:3,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"AWS AI Services Overview",desc:"Rekognition, Comprehend, Translate, Polly, Lex. Quick demos of each. Understand what's possible."},
+     {time:"10:00 AM–2:00 PM",task:"Build Personal AI Dashboard",desc:"A single dashboard that shows: today's tasks (from Claude), news summary (Claude), motivational quote, goals tracker."},
+     {time:"2:00–4:00 PM",task:"Add Multiple AI APIs",desc:"Combine Claude + Gemini in the same dashboard. Show both summaries side by side."},
+     {time:"4:00–6:00 PM",task:"Deploy + Performance Test",desc:"Deploy on Vercel. Test on mobile. Fix any layout issues. Add loading states."},
+     {time:"6:00–7:00 PM",task:"Day 18 Post",desc:"Show the dashboard live. This is a milestone project — give it full attention in the post."}
+   ],
+   checklist:["AWS AI services explored","Personal dashboard built","Multiple AI APIs integrated","Mobile responsive","Deployed on Vercel","Day 18 feature post live"],
+   post:"Day 18 of 30 🖥️\n\nBuilt my personal AI command centre today.\nClaude + Gemini side by side.\nNews · Tasks · Goals · Quotes — all AI powered.\n\nLive: [link]\n\nThis is the project I'm most proud of so far.\n#fullstack #AItools #vibecoding #Day18of30"
+  },
+  {day:19,title:"AI Customer Support Bot",focus:"Business AI",hours:10,week:3,
+   color:"var(--orange)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Study Chatbot Best Practices",desc:"Read how top companies design support bots. Fallback handling, escalation, personality, response time."},
+     {time:"10:00 AM–1:00 PM",task:"Build Embeddable Support Widget",desc:"A floating chat button that opens an AI assistant. Trained on a fictional company's FAQs. Embeddable via script tag."},
+     {time:"2:00–4:00 PM",task:"AWS — Lex Chatbot Intro",desc:"Amazon Lex documentation + free tier demo. Understand how enterprise chatbots are built."},
+     {time:"4:00–6:00 PM",task:"Create Upwork Service Listing",desc:"'I will build a custom AI chatbot for your website.' Write the listing, add screenshots, set your price."},
+     {time:"6:00–7:00 PM",task:"Day 19 Post",desc:"Offer to build a FREE chatbot for one person in exchange for a testimonial. Watch the DMs come in."}
+   ],
+   checklist:["Chatbot best practices studied","Embeddable chat widget built","FAQ training implemented","AWS Lex explored","Upwork listing created","Free offer post live"],
+   post:"Day 19 of 30 💬\n\nBuilt an AI customer support widget today.\nEmbed it on any website with one line of code.\nAnswers FAQs 24/7. Never sleeps.\n\nI'll build one FREE for one person.\nDrop your website in comments 👇\n\n#chatbot #AItools #vibecoding #Day19of30"
+  },
+  {day:20,title:"Send First Upwork Proposals",focus:"Getting Clients",hours:9,week:3,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Find 10 Upwork Opportunities",desc:"Search: 'AI automation', 'Claude API', 'chatbot', 'n8n automation'. Save 10 promising jobs."},
+     {time:"10:00 AM–1:00 PM",task:"Write + Send 5 Proposals",desc:"Use your template from Day 14. Customise each one. Reference the client's specific problem. Quality > quantity."},
+     {time:"2:00–4:00 PM",task:"Build Proposal Follow-up Tracker",desc:"Simple spreadsheet or app to track: job applied, date, status, follow-up date. Your first business system."},
+     {time:"4:00–6:00 PM",task:"LinkedIn Outreach",desc:"Send 10 LinkedIn messages to people hiring AI developers. Personal, short, specific to their job post."},
+     {time:"6:00–7:00 PM",task:"Day 20 Post",desc:"Post about sending your first proposals. Vulnerability + progress = massive engagement."}
+   ],
+   checklist:["10 Upwork jobs found","5 proposals sent","Follow-up tracker built","10 LinkedIn messages sent","Day 20 post live"],
+   post:"Day 20 of 30 📨\n\nSent my first 5 Upwork proposals today.\nNervous? Yes. Did it anyway.\n\nThis is what separates doers from dreamers.\n20 days of building. Now time to get paid.\n\n10 days left. The job is coming. 🎯\n#freelance #upwork #vibecoding #Day20of30"
+  },
+  {day:21,title:"Week 3 Recap + Portfolio Polish",focus:"Portfolio",hours:7,week:3,
+   color:"var(--muted)",
+   schedule:[
+     {time:"9:00–11:00 AM",task:"Polish All Project READMEs",desc:"Every GitHub repo gets a professional README with: demo GIF, tech stack badges, installation steps, live link."},
+     {time:"11:00 AM–1:00 PM",task:"Create GitHub Profile README",desc:"Your special GitHub profile README. Use Claude to write compelling bio. Add stats, languages, contact."},
+     {time:"2:00–4:00 PM",task:"3-Week Video Summary",desc:"Record a 2-minute Loom video walking through your best 5 projects. This goes on LinkedIn."},
+     {time:"4:00–6:00 PM",task:"3-Week Milestone Post",desc:"Your most important post yet. 21 days, all projects, all certificates, portfolio link. Make it epic."}
+   ],
+   checklist:["All READMEs polished","GitHub profile README created","Loom video recorded","3-week milestone post live","Portfolio ready to share with employers"],
+   post:"3 WEEKS DONE. 📊\n\nDay 21 of 30.\n\nHere's everything I've built:\n[link to portfolio]\n\n3 weeks ago I started with zero deployed projects.\nNow I have 21.\n\nFinal week: AWS AI certificate + job applications.\nWatching this space. 🚀\n#vibecoding #30daychallenge #Day21of30"
+  },
+
+  // WEEK 4 — Amazon AWS
+  {day:22,title:"AWS AI Services Certification Prep",focus:"AWS AI",hours:10,week:4,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"AWS Certified AI Practitioner — Start",desc:"aws.amazon.com/certification — AI Practitioner course. Module 1: Fundamentals of AI and ML on AWS."},
+     {time:"10:00 AM–1:00 PM",task:"AWS Bedrock Exploration",desc:"AWS Bedrock gives API access to Claude, Llama, Titan. Build a simple app using Bedrock (free tier)."},
+     {time:"2:00–4:00 PM",task:"AWS Certification Modules 2 & 3",desc:"Generative AI on AWS. Responsible AI. These are exam topics."},
+     {time:"4:00–6:00 PM",task:"Build AWS-Powered App",desc:"Rebuild your Day 9 image analyser but using AWS Rekognition instead of Claude Vision."},
+     {time:"6:00–7:00 PM",task:"Day 22 Post",desc:"Show AWS Bedrock working. AWS certification content gets huge traction in tech communities."}
+   ],
+   checklist:["AWS AI Practitioner started","AWS Bedrock explored","Modules 2+3 done","AWS-powered app built","Day 22 post live"],
+   post:"Day 22 of 30 ☁️\n\nStarted AWS AI Practitioner certification today.\nAlso built my first app using AWS Bedrock.\n\nAccessing Claude THROUGH AWS is a different experience entirely.\n\n8 days left. Still building daily.\n#AWS #Bedrock #vibecoding #Day22of30"
+  },
+  {day:23,title:"AWS SageMaker + ML Pipeline",focus:"MLOps",hours:10,week:4,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"AWS AI Practitioner — Modules 4 & 5",desc:"ML pipeline on AWS, data preparation, feature engineering."},
+     {time:"10:00 AM–1:00 PM",task:"SageMaker Canvas No-Code ML",desc:"Build a real ML prediction model in SageMaker Canvas. No code. Predict something interesting with real data."},
+     {time:"2:00–4:00 PM",task:"Connect SageMaker to Your App",desc:"Call your trained model from a simple webpage. This is enterprise-level work."},
+     {time:"4:00–6:00 PM",task:"Write Technical Blog Post",desc:"'How I built a ML model without writing ML code' — publish on LinkedIn as an article."},
+     {time:"6:00–7:00 PM",task:"Day 23 Post",desc:"Share the blog article. This type of technical content gets shared by AWS and developer communities."}
+   ],
+   checklist:["AWS Modules 4+5 done","SageMaker model built","Model connected to app","Technical article written + published","Day 23 post live"],
+   post:"Day 23 of 30 🧠\n\nBuild a machine learning model today.\nNo. Code. Written.\n\nAWS SageMaker Canvas is wild.\nTrained a prediction model in 20 minutes.\nCalled it from my app in another 30.\n\nFull writeup: [article link]\n#AWS #SageMaker #nocode #Day23of30"
+  },
+  {day:24,title:"Build AI Analytics Dashboard",focus:"Data + AI",hours:10,week:4,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"AWS AI Practitioner — Modules 6 & 7",desc:"Responsible AI, security, compliance, governance. Important for working with real businesses."},
+     {time:"10:00 AM–1:00 PM",task:"Build Business Analytics Dashboard",desc:"User pastes CSV data → Claude analyses it → generates charts, insights, recommendations. Real business tool."},
+     {time:"2:00–4:00 PM",task:"Add Chart.js Visualizations",desc:"Bar charts, line graphs, pie charts — all generated automatically based on the data Claude analyses."},
+     {time:"4:00–6:00 PM",task:"Test with Real Data",desc:"Use publicly available business datasets. Show the dashboard analysing real company data."},
+     {time:"6:00–7:00 PM",task:"Day 24 Post",desc:"Post a demo with real data. Analytics dashboards are exactly what businesses pay for."}
+   ],
+   checklist:["AWS Modules 6+7 done","Analytics dashboard built","Charts auto-generated","Tested with real data","GitHub + Vercel deployed","Day 24 demo post live"],
+   post:"Day 24 of 30 📊\n\nBuilt an AI data analyst today.\nPaste your CSV → AI reads it → generates charts + insights.\n\nNo data science degree needed.\nJust paste and ask.\n\nDemo: [link]\nThis is a real product. I'm serious.\n#dataanalysis #AI #vibecoding #Day24of30"
+  },
+  {day:25,title:"AWS AI Practitioner Exam Day",focus:"Certification",hours:8,week:4,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Final AWS Exam Prep",desc:"Review all modules. Do the official AWS practice exam. Aim for 80%+ before attempting real exam."},
+     {time:"10:00 AM–12:00 PM",task:"Take AWS AI Practitioner Exam",desc:"aws.amazon.com/certification — book and take the exam online. You've done the prep. Go."},
+     {time:"12:00–2:00 PM",task:"Celebrate + Post Certificate",desc:"Post your certificate immediately. This single post will be your most engaged-with post of the 30 days."},
+     {time:"2:00–5:00 PM",task:"Add to LinkedIn + GitHub",desc:"LinkedIn: Add certification to credentials section. GitHub: Add to profile README."},
+     {time:"5:00–7:00 PM",task:"Day 25 Post",desc:"Multiple posts: Certificate reveal + behind the scenes of your study routine."}
+   ],
+   checklist:["Practice exam passed 80%+","AWS AI Practitioner passed","Certificate on LinkedIn","Certificate on GitHub","Celebration post live"],
+   post:"🏆 I PASSED AWS AI Practitioner!\n\nDay 25 of 30.\n\nCertifications earned this month:\n✅ Google AI Essentials\n✅ AWS AI Practitioner\n\nStill 5 days left to go.\n\nThis is what 25 days of focused learning looks like.\n#AWSCertified #AIcertification #vibecoding #Day25of30"
+  },
+  {day:26,title:"Job Application Sprint",focus:"Job Hunting",hours:9,week:4,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Update Resume with Claude",desc:"Ask Claude to update your resume with all new skills, projects, certificates. ATS-optimised version."},
+     {time:"10:00 AM–1:00 PM",task:"Apply to 10 Remote Jobs",desc:"LinkedIn Jobs, Remote.co, We Work Remotely, Remotive. Search: AI developer, prompt engineer, automation specialist."},
+     {time:"2:00–4:00 PM",task:"Send 10 More Upwork Proposals",desc:"You now have a full portfolio. Reference specific projects in each proposal. You're a different candidate than Day 20."},
+     {time:"4:00–6:00 PM",task:"Cold Email Outreach",desc:"Find 10 small AI startups. Send personal emails: 'I've built X, Y, Z this month. Would love to contribute to your team.'"},
+     {time:"6:00–7:00 PM",task:"Day 26 Post",desc:"Show your updated resume (without personal details). Show the job applications sent. Momentum posts."}
+   ],
+   checklist:["Resume updated with all new skills","10 remote jobs applied to","10 Upwork proposals sent","10 cold emails sent","Application tracker updated","Day 26 post live"],
+   post:"Day 26 of 30 📬\n\nApplied to 10 remote AI jobs today.\n10 Upwork proposals.\n10 cold emails.\n\n30 total outreaches in one day.\nDo the math over 30 days.\n\nThis is the volume game. Play it.\n#remotework #jobsearch #vibecoding #Day26of30"
+  },
+  {day:27,title:"Build Your Final Capstone Project",focus:"Capstone",hours:10,week:4,
+   color:"var(--yellow)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Design Your Best Project",desc:"Combine everything: Claude API + n8n automation + deployed app + great UI. This is your flagship portfolio piece."},
+     {time:"10:00 AM–2:00 PM",task:"Build AI Content Agency Tool",desc:"A tool that takes a brand description → generates a month of social content → schedules it via n8n. REAL business value."},
+     {time:"2:00–5:00 PM",task:"Polish to Production Quality",desc:"Loading states, error handling, mobile responsive, fast. This should look like a real SaaS product."},
+     {time:"5:00–7:00 PM",task:"Deploy + Document Everything",desc:"Full README, live demo video (Loom), case study document. This project goes front and centre on everything."}
+   ],
+   checklist:["Capstone project built","Production quality polish done","Full documentation written","Demo video recorded","Deployed and live","Added to portfolio"],
+   post:"Day 27 of 30 🚀\n\nBuilt my capstone project today.\nAI Content Agency Tool:\n→ Input: your brand\n→ Output: 30 days of social content\n→ Auto-scheduled via automation\n\nThis is a real product. People pay for this.\n\nLive: [link]\n3 days left. 💪\n#capstone #vibecoding #Day27of30"
+  },
+
+  // FINAL DAYS
+  {day:28,title:"Reddit AMA + Community Day",focus:"Community",hours:8,week:5,
+   color:"var(--red)",
+   schedule:[
+     {time:"9:00–11:00 AM",task:"Post AMA on Reddit",desc:"r/learnprogramming: 'I'm completing a 30-day AI vibe coding challenge. AMA about what I learned.' Respond to every comment."},
+     {time:"11:00 AM–1:00 PM",task:"LinkedIn Connection Sprint",desc:"Send 30 connection requests to AI developers, hiring managers, startup founders. Personalise each message."},
+     {time:"2:00–4:00 PM",task:"Build Day 28 Reflection Page",desc:"A beautiful webpage: your journey, what you learned, before vs after, skills gained. Link to every project."},
+     {time:"4:00–6:00 PM",task:"Record Testimonials",desc:"Ask anyone who used your apps to leave a comment or testimonial. Add best ones to portfolio."},
+     {time:"6:00–7:00 PM",task:"Day 28 Thread Post",desc:"Post a Twitter/LinkedIn thread: '28 things I learned in 28 days of AI vibe coding.'"}
+   ],
+   checklist:["Reddit AMA posted + answered","30 LinkedIn connections sent","Reflection page built","Testimonials collected","28-things thread posted"],
+   post:"Day 28 of 30 🧵\n\n28 things I learned in 28 days of AI vibe coding:\n\n1. A clear prompt > a complex one\n2. Ship ugly. Polish later.\n3. APIs aren't scary\n4. n8n + Claude = business in a box\n5. Posting daily compounds\n...\n[continue thread]\n\n#vibecoding #28lessons #Day28of30"
+  },
+  {day:29,title:"Final Portfolio & Brand Day",focus:"Launch Prep",hours:9,week:5,
+   color:"var(--red)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Final Portfolio Review",desc:"Go through every project. Fix every broken link. Make sure every demo works. You're about to send this to employers."},
+     {time:"10:00 AM–1:00 PM",task:"Create Stunning Portfolio Site",desc:"Build a single stunning portfolio site with all 29 projects. Navigation, categories, tech stack filter."},
+     {time:"2:00–4:00 PM",task:"Final LinkedIn Overhaul",desc:"Update: headline, about, featured, experience, skills. Ask Claude to write each section. Add all certificates."},
+     {time:"4:00–6:00 PM",task:"Prepare Day 30 Post",desc:"Write tomorrow's final post in advance. Make it the best piece of content you've written. Edit 3 times."},
+     {time:"6:00–7:00 PM",task:"Day 29 Post",desc:"'Tomorrow is Day 30. Here's everything I'm bringing to an employer.' Build the hype."}
+   ],
+   checklist:["All 29 projects working","Portfolio site complete","LinkedIn fully updated","Day 30 post written","Hype post live"],
+   post:"Tomorrow is Day 30. 🌅\n\nHere's what I'm bringing:\n\n📁 29 shipped projects\n🏅 2 AI certifications\n🤖 Claude + Gemini + AWS experience\n⚙️ n8n automations that run businesses\n📊 30 daily posts documenting it all\n\nPortfolio: [link]\n\nI'm ready.\n#vibecoding #Day29of30 #readytowork"
+  },
+  {day:30,title:"Day 30 — Launch Day 🚀",focus:"Go Live",hours:8,week:5,
+   color:"var(--green)",
+   schedule:[
+     {time:"8:00–10:00 AM",task:"Final Quality Check — Everything",desc:"Test every deployed project. Fix any final bugs. Make sure portfolio is perfect."},
+     {time:"10:00 AM–12:00 PM",task:"Send 20 Job Applications",desc:"Your biggest application day. You now have the portfolio, the certs, the track record. Hit send."},
+     {time:"12:00–2:00 PM",task:"Post Your Final Piece of Content",desc:"The Day 30 post. Make it the most powerful thing you've written. This is your job application to the world."},
+     {time:"2:00–4:00 PM",task:"Follow Up on All Upwork Proposals",desc:"Send a polite follow-up to every unanswered proposal from the past 10 days."},
+     {time:"4:00–6:00 PM",task:"Celebrate",desc:"You did it. 30 days. 30 projects. 2 certs. A portfolio. A public track record. Rest. Be proud."},
+     {time:"6:00–7:00 PM",task:"Keep Going",desc:"Day 30 is not the end. It's the beginning. Keep building daily. The job comes to those who don't stop."}
+   ],
+   checklist:["All projects live and working","20 job applications sent","Final post published","All proposals followed up","Portfolio shared with 10 contacts","Celebrated properly"],
+   post:"Day 30. I did it. 🎉\n\n30 days ago I started with nothing.\n\nToday I have:\n📁 30 AI-powered projects\n🏅 Google AI + AWS certifications\n🖥️ Live portfolio: [link]\n💼 Upwork profile live\n📣 30 days of public building\n\nI'm officially open to remote AI work.\nIf you're hiring, DM me.\n\nTo everyone who followed: THANK YOU.\nYour turn. Start tomorrow.\n#vibecoding #Day30of30 #opentowork 🚀"
+  }
+];
+
+const weeks = {1:'week1',2:'week2',3:'week3',4:'week4',5:'week5'};
+const colors = {1:'var(--cyan)',2:'var(--green)',3:'var(--orange)',4:'var(--yellow)',5:'var(--red)'};
+
+let completed = JSON.parse(localStorage.getItem('vc_completed')||'[]');
+
+function renderDays(){
+  Object.values(weeks).forEach(id=>{document.getElementById(id).innerHTML=''});
+  DAYS.forEach((d,i)=>{
+    const isDone = completed.includes(d.day);
+    const card = document.createElement('div');
+    card.className='day-card'+(isDone?' completed':'');
+    card.style.setProperty('--accent-clr',d.color);
+    card.innerHTML=`
+      <div class="dc-top">
+        <span class="dc-num">DAY ${String(d.day).padStart(2,'0')}</span>
+        <span class="dc-title">${d.title}</span>
+      </div>
+      <div class="dc-focus">${d.focus}</div>
+      <ul class="dc-tasks">
+        ${d.schedule.slice(0,3).map(s=>`<li>${s.task}</li>`).join('')}
+      </ul>
+      <div class="dc-hours">⏱ <span>${d.hours} hours</span></div>
+      <button class="complete-btn" onclick="toggleDone(event,${d.day})">${isDone?'✓ Completed':'Mark Complete'}</button>
+    `;
+    card.addEventListener('click',()=>openModal(d.day));
+    document.getElementById(weeks[d.week]).appendChild(card);
+  });
+  renderDots();
+  renderProgress();
+}
+
+function toggleDone(e,dayNum){
+  e.stopPropagation();
+  if(completed.includes(dayNum)){
+    completed=completed.filter(x=>x!==dayNum);
+  } else {
+    completed.push(dayNum);
+  }
+  localStorage.setItem('vc_completed',JSON.stringify(completed));
+  renderDays();
+}
+
+function renderDots(){
+  const c=document.getElementById('dayDots');
+  c.innerHTML='';
+  DAYS.forEach(d=>{
+    const dot=document.createElement('div');
+    dot.className='day-dot'+(completed.includes(d.day)?' done':'');
+    dot.title=`Day ${d.day}: ${d.title}`;
+    dot.onclick=()=>openModal(d.day);
+    c.appendChild(dot);
+  });
+}
+
+function renderProgress(){
+  const pct=Math.round((completed.length/30)*100);
+  document.getElementById('masterBar').style.width=pct+'%';
+  document.getElementById('pctLabel').textContent=`${completed.length} / 30 days complete`;
+}
+
+function openModal(dayNum){
+  const d=DAYS.find(x=>x.day===dayNum);
+  document.getElementById('modalContent').innerHTML=`
+    <h2>Day ${String(d.day).padStart(2,'0')} — ${d.title}</h2>
+    <div class="modal-meta">
+      <div>Focus: <span>${d.focus}</span></div>
+      <div>Hours: <span>${d.hours}h</span></div>
+      <div>Week: <span>${d.week}</span></div>
+    </div>
+    <div class="m-section">
+      <h3>📋 Schedule</h3>
+      ${d.schedule.map(s=>`
+        <div class="m-block">
+          <div class="time">${s.time}</div>
+          <div class="task">${s.task}</div>
+          <div class="desc">${s.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="m-section">
+      <h3>✅ End-of-Day Checklist</h3>
+      <ul class="checklist">${d.checklist.map(c=>`<li>${c}</li>`).join('')}</ul>
+    </div>
+    <div class="m-section">
+      <h3>📣 Post Template</h3>
+      <div class="post-box">
+        <button class="copy-btn" onclick="copyPost(${d.day})">Copy</button>
+        ${d.post.replace(/\n/g,'<br/>')}
+      </div>
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modalBg')||e.target.classList.contains('modal-close')){
+    document.getElementById('modalBg').classList.remove('open');
+  }
+}
+
+function copyPost(dayNum){
+  const d=DAYS.find(x=>x.day===dayNum);
+  navigator.clipboard.writeText(d.post).then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='Copied!';
+    setTimeout(()=>btn.textContent='Copy',2000);
+  });
+}
+
+renderDays();
+</script>
+</body>
+</html>
